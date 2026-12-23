@@ -10,15 +10,30 @@ pinned: false
 
 # Domain RAG Assistant
 
-A small, explainable question-answering app for a curated collection of ML papers, technical documentation, and learning notes. It parses PDF, TXT, and Markdown files, indexes chunks in Qdrant, retrieves evidence, and can send that evidence to an OpenAI-compatible chat completions endpoint. Answers expose source passages with filenames and page numbers. If nothing is retrieved, it abstains; review the returned passages because semantic search can still return weakly related text.
+Ask questions about a small document collection and check each answer against the retrieved text. Start with passages alone or connect a generation model.
 
-> This is a portfolio project, not a source of authoritative research or professional advice. Check the original documents before relying on an answer.
+[![Python 3.11](https://img.shields.io/badge/Python_3.11-4f46e5?style=flat-square)](#quick-start) [![FastAPI](https://img.shields.io/badge/FastAPI-1e293b?style=flat-square)](https://github.com/VinayKumar-06/domain-rag-assistant) [![MIT license](https://img.shields.io/badge/license-MIT-166534?style=flat-square)](LICENSE)
+
+![PDF, TXT or MD to Qdrant retrieval to Cited passages](docs/workflow.svg)
+
+### Try one document
+
+After [starting the API and UI](#quick-start), upload [the fictional field note](examples/field-note.md) and click **Index document**. Leave the LLM settings blank for an extractive answer.
+
+> Which instrument recorded the rainfall, and at what time?
+
+Check **Retrieved passages and citations**. The note says **manual rain gauge** and **08:30**. A match should point to `field-note.md`. This exercise checks the evidence trail, not general answer quality.
+
+> [!WARNING]
+> Use a local test environment with non-sensitive files. The demo has no user authentication. Review the network bindings before using Docker on a shared machine.
 
 ## Quick start
 
 Requires Python 3.11–3.14. Python 3.11 is used in CI and Docker. The pinned direct dependencies were selected from current package releases and their supported Python ranges; install them in a virtual environment.
 
 ```bash
+git clone https://github.com/VinayKumar-06/domain-rag-assistant.git
+cd domain-rag-assistant
 cp .env.example .env
 python3.11 -m venv .venv
 source .venv/bin/activate
@@ -26,7 +41,7 @@ python -m pip install -r requirements.txt
 uvicorn app.api.main:app --reload
 ```
 
-In another terminal, run the interface:
+In another terminal, open the same project folder and run the interface:
 
 ```bash
 source .venv/bin/activate
@@ -101,3 +116,7 @@ The current retriever is dense semantic search; BM25, hybrid fusion, and reranki
 ## License
 
 Project code: MIT. See [LICENSE](LICENSE). This license does not change the terms of third-party libraries or documents you index.
+
+## Get involved
+
+[Contributing](CONTRIBUTING.md) · [Report sensitive issues](SECURITY.md) · [Open issues](https://github.com/VinayKumar-06/domain-rag-assistant/issues)
