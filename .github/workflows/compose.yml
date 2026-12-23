@@ -1,0 +1,24 @@
+name: Compose smoke test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - name: Verify localhost bindings and internal service addresses
+        run: |
+          docker compose config --format json > "$RUNNER_TEMP/compose.json"
+          python - "$RUNNER_TEMP/compose.json" <<'PY'
+          import json, sys
+          services = json.load(open(sys.argv[1]))["services"]
+          for name, port in [("api", 8000), ("ui", 8501), ("qdrant", 6333)]:
+              binding, = services[name]["ports"]
+              assert binding["host_ip"] == "127.0.0.1", name
+              assert int(binding["published"]) == binding["target"] == port
+          assert services["ui"]["environment"]["API_URL"] == "http://api:8000"
+          assert services["api"]["environment"]["QDRANT_URL"] == "http://qdrant:6333"
+          PY
