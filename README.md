@@ -83,7 +83,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-The UI listens on port 8501 and the API on 8000. Qdrant and application data use named Docker volumes. Back up those volumes or retain the source documents so the index can be rebuilt.
+The default Compose configuration publishes the UI (8501), API (8000) and Qdrant (6333) on 127.0.0.1 only. Open http://127.0.0.1:8501 on the Docker host. Container-to-container traffic still uses Compose service names. For remote use, provide authenticated access separately. Qdrant and application data use named Docker volumes. Back up those volumes or retain the source documents so the index can be rebuilt.
 
 ## Tests, lint, and evaluation
 
